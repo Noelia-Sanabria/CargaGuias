@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="CargaGuias.Abstractions/CargaGuias.Abstractions.csproj" Id="23b46d73-426b-4a65-9603-91dbc786ecab" />
   <Project Path="CargaGuias.Backend/CargaGuias.Backend.csproj" />
+  <Project Path="CargaGuias.Data/CargaGuias.Data.csproj" Id="ab55662d-47b8-40f7-83ba-d913ded92bbf" />
 </Solution>
