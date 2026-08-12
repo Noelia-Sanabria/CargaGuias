@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "CargaGuías";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">CargaGuías</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Buscar trámite por Carta de Porte</h5>
+
+            <form method="get" asp-controller="Home" asp-action="BuscarPorCartaPorte">
+                <div class="mb-3">
+                    <label for="numeroCartaPorte" class="form-label">
+                        Número de Carta de Porte
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="numeroCartaPorte"
+                           name="numeroCartaPorte"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Buscar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Consultar trámites por año fiscal</h5>
+
+            <form method="get" asp-controller="Home" asp-action="BuscarPorAnioFiscal">
+                <div class="mb-3">
+                    <label for="anioFiscal" class="form-label">
+                        Año fiscal
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="anioFiscal"
+                           name="anioFiscal"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-secondary">
+                    Consultar
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
