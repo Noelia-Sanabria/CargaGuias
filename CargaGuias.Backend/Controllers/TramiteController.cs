@@ -6,34 +6,10 @@ namespace CargaGuias.Backend.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class TramiteController(ITramiteRepository tramiteRepository) : ControllerBase
+    public class TramiteController(
+        ITramiteRepository tramiteRepository,
+        ICartaPorteExtractor cartaPorteExtractor) : ControllerBase
     {
-        [HttpPost("procesar-carta-porte")]
-        public async Task<IActionResult> ProcesarCartaPorte(IFormFile archivoCartaPorte)
-        {
-            if (archivoCartaPorte == null || archivoCartaPorte.Length == 0)
-            {
-                return BadRequest("Debe enviar un archivo PDF.");
-            }
-
-            if (!archivoCartaPorte.ContentType.Equals(
-                    "application/pdf",
-                    StringComparison.OrdinalIgnoreCase))
-            {
-                return BadRequest("El archivo debe ser un PDF.");
-            }
-
-            using var memoria = new MemoryStream();
-
-            await archivoCartaPorte.CopyToAsync(memoria);
-
-            return Ok(new
-            {
-                archivo = archivoCartaPorte.FileName,
-                tamanio = archivoCartaPorte.Length
-            });
-        }
-
         [HttpGet("carta-porte/{numeroCartaPorte}")]
         public async Task<ActionResult<TramiteDTO>> ObtenerPorCartaPorte(
             string numeroCartaPorte)
@@ -57,6 +33,29 @@ namespace CargaGuias.Backend.Controllers
                 .ObtenerPorAnioFiscalAsync(anioFiscal);
 
             return Ok(tramites);
+        }
+
+        [HttpPost("procesar-carta-porte")]
+        public async Task<ActionResult<CartaPorteExtraidaDTO>> ProcesarCartaPorte(
+            IFormFile archivoCartaPorte)
+        {
+            if (archivoCartaPorte == null || archivoCartaPorte.Length == 0)
+            {
+                return BadRequest("Debe enviar un archivo PDF.");
+            }
+
+            if (!archivoCartaPorte.ContentType.Equals(
+                    "application/pdf",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest("El archivo debe ser un PDF.");
+            }
+
+            using var stream = archivoCartaPorte.OpenReadStream();
+
+            var resultado = await cartaPorteExtractor.ExtraerAsync(stream);
+
+            return Ok(resultado);
         }
     }
 }

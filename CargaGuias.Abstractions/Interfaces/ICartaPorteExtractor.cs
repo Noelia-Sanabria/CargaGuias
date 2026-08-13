@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using CargaGuias.Abstractions.DTOs;
 
 namespace CargaGuias.Abstractions.Interfaces
 {
-    internal interface ICartaPorteExtractor
+    public interface ICartaPorteExtractor
     {
+        Task<CartaPorteExtraidaDTO> ExtraerAsync(Stream pdfStream);
     }
 }

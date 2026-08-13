@@ -1,4 +1,5 @@
 using CargaGuias.Abstractions.Interfaces;
+using CargaGuias.Backend.Services;
 using CargaGuias.Data.EF;
 using CargaGuias.Data.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +17,8 @@ builder.Services.AddDbContext<CargaGuiasContext>(options =>
 
 // Inyección de dependencias
 builder.Services.AddScoped<ITramiteRepository, TramiteRepository>();
+
+builder.Services.AddScoped<ICartaPorteExtractor, CartaPorteExtractor>();
 
 var app = builder.Build();
 

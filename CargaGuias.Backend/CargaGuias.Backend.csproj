@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.15" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\CargaGuias.Abstractions\CargaGuias.Abstractions.csproj" />
     <ProjectReference Include="..\CargaGuias.Data\CargaGuias.Data.csproj" />
   </ItemGroup>

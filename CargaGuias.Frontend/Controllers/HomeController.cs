@@ -49,12 +49,15 @@ namespace CargaGuias.Frontend.Controllers
 
             if (!response.IsSuccessStatusCode)
             {
-                return StatusCode(
-                    (int)response.StatusCode,
-                    "No se pudo procesar la Carta de Porte.");
+                var error = await response.Content.ReadAsStringAsync();
+
+                return Content(error, "text/plain");
             }
 
-            return Ok("Carta de Porte recibida correctamente.");
+            var resultado = await response.Content
+       .ReadFromJsonAsync<CartaPorteExtraidaDTO>();
+
+            return Ok(resultado);
         }
 
         [HttpGet]
