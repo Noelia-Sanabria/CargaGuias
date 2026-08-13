@@ -1,4 +1,33 @@
 ﻿@{
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Nuevo trámite</h5>
+
+            <form method="post"
+                  asp-controller="Home"
+                  asp-action="ProcesarCartaPorte"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label for="archivoCartaPorte" class="form-label">
+                        Carta de Porte
+                    </label>
+
+                    <input type="file"
+                           class="form-control"
+                           id="archivoCartaPorte"
+                           name="archivoCartaPorte"
+                           accept=".pdf,application/pdf"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Procesar
+                </button>
+            </form>
+        </div>
+    </div>
+
     ViewData["Title"] = "CargaGuías";
 }
 
